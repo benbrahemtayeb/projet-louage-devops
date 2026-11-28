@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { HealthController } from './health.controller';
 import { StationsModule } from './stations/stations.module';
 import { TripsModule } from './trips/trips.module';
 import { AuthModule } from './auth/auth.module';
@@ -41,7 +42,7 @@ import { ReviewsModule } from './reviews/reviews.module';
     PaymentsModule,
     ReviewsModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, HealthController],
   providers: [AppService],
 })
 export class AppModule {}
