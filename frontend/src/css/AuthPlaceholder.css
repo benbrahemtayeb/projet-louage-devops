@@ -1,0 +1,39 @@
+.auth-placeholder {
+  display: flex;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 32px;
+  text-align: center;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.auth-icon {
+  font-size: 34px;
+  color: var(--blue);
+}
+
+.auth-card h1 {
+  margin: 16px 0 8px;
+  color: var(--navy);
+}
+
+.auth-card p {
+  color: var(--muted);
+}
+
+.auth-back {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 700;
+}
