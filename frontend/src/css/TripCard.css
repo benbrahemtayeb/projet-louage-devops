@@ -1,0 +1,240 @@
+.trip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.trip-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(31, 56, 100, 0.14);
+}
+
+.trip-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-waiting {
+  background: var(--blue-light);
+  color: var(--blue-dark);
+}
+
+.status-boarding {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.status-departed {
+  background: var(--orange-light);
+  color: var(--orange);
+}
+
+.status-arrived {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.trip-plate {
+  padding: 3px 10px;
+  border: 1.5px solid var(--navy);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--navy);
+}
+
+.trip-route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  color: var(--navy);
+}
+
+.trip-route svg {
+  font-size: 14px;
+  color: var(--blue);
+}
+
+.trip-driver {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rating svg {
+  color: #f2b01e;
+}
+
+.trip-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.trip-times div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.trip-times svg {
+  color: var(--blue);
+  margin-bottom: 2px;
+}
+
+.trip-times strong {
+  font-size: 18px;
+  color: var(--text);
+}
+
+.trip-seats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.seat-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.dot.free {
+  background: var(--green);
+}
+
+.dot.taken {
+  background: #cfd7e3;
+}
+
+.seats-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.seats-text.full {
+  color: var(--red);
+}
+
+.trip-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--bg);
+}
+
+.trip-price {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.trip-price small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.trip-day {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.trip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.trip-btn.book {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.trip-btn.book:hover {
+  background: var(--blue-dark);
+}
+
+.trip-btn.track {
+  background: var(--orange);
+  color: var(--white);
+}
+
+.trip-btn.waitlist {
+  border: 1.5px solid var(--red);
+  color: var(--red);
+}
+
+.booking-box {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--bg);
+}
+
+.booking-box label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.booking-box select {
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--white);
+}
+
+.booking-message {
+  margin: 0;
+  color: var(--blue-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
