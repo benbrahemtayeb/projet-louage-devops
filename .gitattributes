@@ -1,0 +1,3 @@
+# Fins de ligne LF partout (les scripts Bash échouent en CRLF)
+* text=auto eol=lf
+*.sh text eol=lf
