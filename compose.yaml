@@ -1,0 +1,53 @@
+name: louage
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-louage_db}
+      POSTGRES_USER: ${POSTGRES_USER:-louage}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+    volumes:
+      # données de la base : survivent à « docker compose down »
+      - pgdata:/var/lib/postgresql/data
+      # scripts exécutés une seule fois, à la première initialisation du volume
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./backend/database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # pas de « ports: » : la base n'est joignable que depuis le réseau Compose
+
+  backend:
+    build: ./backend
+    image: louage-backend:dev
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: ${POSTGRES_USER:-louage}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_NAME: ${POSTGRES_DB:-louage_db}
+      JWT_SECRET: ${JWT_SECRET:?définir JWT_SECRET dans .env}
+      FRONTEND_URL: http://localhost:8080
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_replace_me}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-whsec_replace_me}
+      SIM_ENABLED: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:3000
+    image: louage-frontend:dev
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
