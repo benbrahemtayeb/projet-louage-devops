@@ -1,0 +1,35 @@
+name: louage-staging
+
+services:
+  db:
+    image: postgres:17-alpine
+    env_file: [.env.staging]
+    volumes:
+      - pgdata_staging:/var/lib/postgresql/data
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./backend/database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    image: ghcr.io/${GHCR_OWNER:?définir GHCR_OWNER dans .env.deploy}/louage-backend:${IMAGE_TAG:?définir IMAGE_TAG dans .env.deploy}
+    env_file: [.env.staging]
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    image: ghcr.io/${GHCR_OWNER}/louage-frontend:${IMAGE_TAG}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  pgdata_staging:
