@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Contrôles du projet
+        run: bash scripts/check-project.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Backend - installer les dépendances
+        working-directory: backend
+        run: npm ci
+
+      - name: Backend - lint
+        working-directory: backend
+        run: npm run lint
+
+      - name: Backend - tests (rapport JUnit)
+        working-directory: backend
+        env:
+          JEST_JUNIT_OUTPUT_DIR: reports
+        run: npm test -- --reporters=default --reporters=jest-junit
+
+      - name: Rapport de tests en artefact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapport-tests
+          path: backend/reports/junit.xml
+
+      - name: Frontend - installer les dépendances
+        working-directory: frontend
+        run: npm ci
+
+      - name: Frontend - lint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Frontend - build
+        working-directory: frontend
+        run: npm run build
+
+  docker-build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Construire l'image backend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: false
+          tags: louage-backend:ci
+
+      - name: Construire l'image frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: false
+          tags: louage-frontend:ci
