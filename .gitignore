@@ -18,3 +18,5 @@ logs/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+*.zip
