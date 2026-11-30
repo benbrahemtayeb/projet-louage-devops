@@ -41,3 +41,39 @@ jobs:
           build-args: VITE_API_URL=http://localhost:3000
           tags: ghcr.io/${{ env.OWNER }}/louage-frontend:${{ github.ref_name }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+
+  deploy-staging:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Préparer la configuration staging (valeurs fictives)
+        run: |
+          printf 'POSTGRES_DB=louage_db\nPOSTGRES_USER=louage\nPOSTGRES_PASSWORD=staging-fictif\n' > .env.staging
+          printf 'DB_HOST=db\nDB_PORT=5432\nDB_NAME=louage_db\nDB_USER=louage\nDB_PASSWORD=staging-fictif\n' >> .env.staging
+          printf 'JWT_SECRET=staging-fictif-secret-long\nFRONTEND_URL=http://localhost:8080\nSIM_ENABLED=false\n' >> .env.staging
+          printf 'GHCR_OWNER=%s\nIMAGE_TAG=%s\n' "${GITHUB_REPOSITORY_OWNER,,}" "${GITHUB_REF_NAME}" > .env.deploy
+
+      - name: Mettre en service la version taguée
+        run: |
+          docker compose --env-file .env.deploy -f compose.staging.yaml pull
+          docker compose --env-file .env.deploy -f compose.staging.yaml up -d
+
+      - name: Contrôle de santé
+        run: bash scripts/wait-healthy.sh
+
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: docker compose --env-file .env.deploy -f compose.staging.yaml logs --tail=50
+
+      - name: Arrêter le staging
+        if: always()
+        run: docker compose --env-file .env.deploy -f compose.staging.yaml down -v
+

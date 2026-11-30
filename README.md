@@ -36,7 +36,7 @@ navigateur --> backend (NestJS :3000) --> db (PostgreSQL, port non publié)
 cd backend && npm ci && npm test
 ```
 
-Les tests du backend demandent Node 24.
+Les tests du backend demandent Node 24 ou plus (CI : Node 24 et 26).
 
 ## Pipeline
 
@@ -53,3 +53,6 @@ stg pull && stg up -d
 ```
 
 Retour arrière : remettre IMAGE_TAG à la version précédente, puis `stg up -d`.
+## Preuves
+- Pipeline réussi : https://github.com/benbrahemtayeb/projet-louage-devops/actions/runs/46484491096
+- Pipeline en échec : https://github.com/benbrahemtayeb/projet-louage-devops/actions/runs/46281460928
