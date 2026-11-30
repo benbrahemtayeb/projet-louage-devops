@@ -15,7 +15,7 @@ Flux : commit, demande de fusion, pipeline (tests puis construction), fusion, ta
 
 ## Version mise en service
 
-v1.1.1 en staging (images ghcr.io, tag explicite, aucune reconstruction).
+v1.2.0 en staging (images ghcr.io, tag explicite, aucune reconstruction).
 
 ## Déroulé du retour arrière
 
