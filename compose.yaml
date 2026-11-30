@@ -8,7 +8,9 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-louage}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
     volumes:
+      # données de la base : survivent à « docker compose down »
       - pgdata:/var/lib/postgresql/data
+      # scripts exécutés une seule fois, à la première initialisation du volume
       - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./backend/database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
     healthcheck:
@@ -16,7 +18,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
-   
+    # pas de « ports: » : la base n'est joignable que depuis le réseau Compose
 
   backend:
     build: ./backend
